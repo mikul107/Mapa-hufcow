@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Mapa hufców Chorągwi Mazowieckiej ZHP
  * Description: Interaktywna mapa Mazowsza z edytowalnymi przypisaniami gmin i powiatów. Shortcode: [mapa_hufcow].
- * Version: 2.1.1
+ * Version: 2.2.2
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
 if (!defined('ABSPATH')) { exit; }
 
-define('MAZOWIECKIE_HUFCE_VERSION', '2.1.1');
+define('MAZOWIECKIE_HUFCE_VERSION', '2.2.2');
 define('MAZOWIECKIE_HUFCE_OPTION', 'mazowieckie_hufce_przypisania');
 define('MAZOWIECKIE_HUFCE_LINKS_OPTION', 'mazowieckie_hufce_links');
 define('MAZOWIECKIE_HUFCE_LINK_TARGET_OPTION', 'mazowieckie_hufce_link_target');
@@ -219,7 +219,7 @@ function mazowieckie_hufce_settings_page() {
           <div class="mh-bottom"><?php submit_button('Zapisz zmiany', 'primary', 'submit_bottom', false); ?></div>
         </section>
         <section class="mh-card" id="mh-instrukcja"><h2>Instrukcja obsługi</h2>
-          <ol class="mh-guide"><li><strong>Cały powiat:</strong> rozwiń powiat, wybierz docelowy hufiec i kliknij „Przypisz wszystkie gminy”. To zastąpi również indywidualne przypisania w tym powiecie.</li><li><strong>Pojedyncza gmina:</strong> wybierz hufiec z listy przy danej gminie. Możesz dzielić powiat między kilka hufców. Każda gmina ma dokładnie jednego właściciela; Chorągiew Stołeczna jest jedną z opcji.</li><li><strong>Zapis:</strong> kliknij „Zapisz zmiany”. Filtry tylko ukrywają pozycje i nie usuwają przypisań. Zmiany obu rodzajów zapisują się razem, w bazie WordPressa.</li><li><strong>Podgląd:</strong> otwórz link „Podgląd zapisanej mapy”. Osadzenie <code>[mapa_hufcow]</code> oraz dotychczasowe osadzenie iframe pliku mapa.html korzystają z tych samych danych. Odśwież stronę po zapisie; jeśli widzisz starą wersję, wyczyść cache strony/przeglądarki.</li><li><strong>Adresy hufców:</strong> w sekcji „Adresy hufców” można zmieniać linki niezależnie od przypisań. Kliknij „Zapisz adresy”. Puste pole wyłącza link w dymku. Przełącznik „Otwieraj w nowej karcie” zmienia sposób otwierania linków. Domyślnie strona hufca otwiera się w tej samej karcie całej witryny.</li><li><strong>Aktualizacja wtyczki:</strong> wgraj nową wersję jako zastąpienie obecnej. Własne przypisania pozostają w bazie WordPressa. Zmieniać je mogą administratorzy z prawem manage_options.</li></ol>
+          <ol class="mh-guide"><li><strong>Mapa:</strong> kliknij lub dotknij obszaru, aby go zaznaczyć i zobaczyć nazwę pod mapą. Klawiaturą użyj Tab i Enter. Przycisk × lub klawisz Escape usuwa zaznaczenie.</li><li><strong>Cały powiat:</strong> rozwiń powiat, wybierz docelowy hufiec i kliknij „Przypisz wszystkie gminy”. To zastąpi również indywidualne przypisania w tym powiecie.</li><li><strong>Pojedyncza gmina:</strong> wybierz hufiec z listy przy danej gminie. Możesz dzielić powiat między kilka hufców. Każda gmina ma dokładnie jednego właściciela; Chorągiew Stołeczna jest jedną z opcji.</li><li><strong>Zapis:</strong> kliknij „Zapisz zmiany”. Filtry tylko ukrywają pozycje i nie usuwają przypisań. Zmiany obu rodzajów zapisują się razem, w bazie WordPressa.</li><li><strong>Podgląd:</strong> otwórz link „Podgląd zapisanej mapy”. Osadzenie <code>[mapa_hufcow]</code> oraz dotychczasowe osadzenie iframe pliku mapa.html korzystają z tych samych danych. Odśwież stronę po zapisie; jeśli widzisz starą wersję, wyczyść cache strony/przeglądarki.</li><li><strong>Adresy hufców:</strong> w sekcji „Adresy hufców” można zmieniać linki niezależnie od przypisań. Kliknij „Zapisz adresy”. Puste pole ukrywa przycisk „Strona hufca”. Przełącznik „Otwieraj w nowej karcie” zmienia sposób otwierania linków. Domyślnie strona hufca otwiera się w tej samej karcie całej witryny.</li><li><strong>Aktualizacja wtyczki:</strong> wgraj nową wersję jako zastąpienie obecnej. Własne przypisania pozostają w bazie WordPressa. Zmieniać je mogą administratorzy z prawem manage_options.</li></ol>
           <p>Granice administracyjne pochodzą z danych PRG / GeoJSON Polska 2025. Wtyczka zarządza przypisaniami do istniejących 25 hufców, nie tworzy nowych gmin ani hufców.</p>
           <details class="mh-reset"><summary>Przywróć ustawienia początkowe</summary><p>Usunie wszystkie własne przypisania i przywróci podział dostarczony w pakiecie. Nie ma cofnięcia po zapisie.</p><label><input type="checkbox" name="confirm_reset" value="1"> Potwierdzam przywrócenie wszystkich przypisań startowych.</label> <button type="submit" class="button" name="reset_defaults" value="1">Przywróć podział startowy</button></details>
         </section>
@@ -227,7 +227,7 @@ function mazowieckie_hufce_settings_page() {
 
       <section class="mh-card" id="mh-links">
         <h2>Adresy hufców</h2>
-        <p>Kliknięcie dymka na mapie otwiera adres hufca. Domyślne adresy pochodzą z wykazu hufców Chorągwi Mazowieckiej. Pozostaw puste pole, aby wyłączyć link dla danego hufca. Zapis adresów nie zmienia granic mapy.</p>
+        <p>Po wybraniu obszaru pod mapą pojawia się nazwa hufca oraz przycisk „Strona hufca”. Domyślne adresy pochodzą z wykazu hufców Chorągwi Mazowieckiej. Pozostaw puste pole, aby wyłączyć link dla danego hufca. Zapis adresów nie zmienia granic mapy.</p>
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="mh-links-form">
           <input type="hidden" name="action" value="mazowieckie_hufce_save_links">
           <input type="hidden" name="links_revision" value="<?php echo esc_attr(hash('sha256', wp_json_encode(array($links, mazowieckie_hufce_link_target())))); ?>">

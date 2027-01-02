@@ -1,4 +1,4 @@
-MAPA HUFCÓW CHORĄGWI MAZOWIECKIEJ ZHP — wersja 2.1.1
+MAPA HUFCÓW CHORĄGWI MAZOWIECKIEJ ZHP — wersja 2.2.2
 
 INSTALACJA I AKTUALIZACJA
 1. WordPress → Wtyczki → Dodaj nową wtyczkę → Wyślij wtyczkę na serwer.
@@ -8,6 +8,9 @@ INSTALACJA I AKTUALIZACJA
    resize.js nadal działa. Jeśli masz cache strony, wyczyść go po aktualizacji.
 5. Ustawienia → Mapa hufców ZHP → Instrukcja obsługi.
 
+MAPA
+Kliknij lub dotknij obszaru hufca. Pod mapą pojawi się nazwa i przycisk strony, jeśli ustawiono adres. Klawiaturą użyj Tab i Enter. Wybór usuwa × lub Escape. Podpisy małych obszarów są połączone z nimi linią.
+
 EDYCJA
 • Rozwiń powiat i wybierz przynależność każdej gminy z listy.
 • Aby zmienić cały powiat, wybierz docelowy hufiec/chorągiew i kliknij
@@ -15,7 +18,7 @@ EDYCJA
 • Można filtrować po nazwie i aktualnej przynależności.
 • Kliknij „Zapisz zmiany”. Publiczna mapa pobiera nowe przypisania przy otwarciu.
 • W sekcji „Adresy hufców” można zmienić link każdego z 25 hufców; puste pole
-  wyłącza link. Zapisz adresy osobnym przyciskiem. Kliknięcie dymka otwiera
+  wyłącza link. Zapisz adresy osobnym przyciskiem. Kliknięcie „Strona hufca” otwiera
   stronę hufca w tej samej karcie (domyślnie). Przełącznik „Otwieraj w nowej
   karcie” zmienia to zachowanie. Adresy nie wpływają na przypisania gmin.
 • Przycisk podglądu otwiera zapisaną mapę. Przywracanie podziału startowego wymaga
@@ -31,7 +34,7 @@ Mapę można osadzić także bezpośrednio:
 <iframe data-mapa-hufcow="1" src="/wp-content/plugins/mazowieckie-hufce/mapa.html" title="Mapa hufców ZHP" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" style="width:100%;height:900px;border:0"></iframe>
 <script src="/wp-content/plugins/mazowieckie-hufce/resize.js"></script>
 Nowy resize.js obsługuje nawigację całej strony w dotychczasowym iframe. Jeśli
-przeglądarka zachowała stary skrypt w cache, wyczyść cache lub dopisz ?ver=2.1.1
+przeglądarka zachowała stary skrypt w cache, wyczyść cache lub dopisz ?ver=2.2.2
 do adresu resize.js w kodzie osadzenia. Shortcode przekazuje adres REST API; samodzielny iframe próbuje też standardowe
 ścieżki REST i admin-ajax. Publiczny odczyt zawiera kody TERYT, ID hufców i ich publiczne adresy stron. Gdy API jest niedostępne, mapa pokazuje podział startowy.
 Otwarty lokalnie plik HTML pokazuje podział startowy.

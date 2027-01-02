@@ -1,8 +1,6 @@
-# ZHP-AI
+# Mapa hufców Chorągwi Mazowieckiej ZHP
 
-## Mapa hufców Chorągwi Mazowieckiej ZHP
-
-Wtyczka WordPress, wersja 2.1.1.
+Wtyczka WordPress, wersja 2.2.2.
 
 - [Kod źródłowy i instrukcja](mazowieckie-hufce/)
 - [Pakiet instalacyjny ZIP](mazowieckie-hufce.zip)
